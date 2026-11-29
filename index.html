@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>神雕侠侣江湖问答</title>
+<link rel="stylesheet" href="https://fonts.loli.net/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;900&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;900&display=swap" media="print" onload="this.media='all'">
+<style>
+/* 布局：一卷竖立的宣纸，背后是水墨远山与盘旋的神雕；每回一题，答后盖朱印 */
+:root {
+  --paper: #E8E5D8;      /* 宣纸 */
+  --paper-2: #F1EEE3;    /* 卷心 */
+  --ink: #1D1F1B;        /* 浓墨 */
+  --ink-soft: #5B5E56;   /* 淡墨 */
+  --mist: #CFCBBB;       /* 雾 */
+  --jade: #2F6656;       /* 青绿山水 */
+  --cinnabar: #A63128;   /* 朱砂印 */
+  --font-brush: "Ma Shan Zheng", "Xingkai SC", "STXingkai", "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  --font-body: "Noto Serif SC", "Songti SC", "SimSun", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #111413; --paper-2: #181C1A; --ink: #E7E2D3; --ink-soft: #9C9E94;
+    --mist: #2A302D; --jade: #7FB6A3; --cinnabar: #D9584C; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #111413; --paper-2: #181C1A; --ink: #E7E2D3; --ink-soft: #9C9E94;
+  --mist: #2A302D; --jade: #7FB6A3; --cinnabar: #D9584C; color-scheme: dark;
+}
+
+html, body { min-height: 100%; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.75;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 72px;
+  overflow-x: hidden;
+}
+#mountains { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.condor { position: fixed; top: 9%; left: -120px; width: 110px; z-index: 0; pointer-events: none; color: var(--ink); opacity: .55; animation: fly 38s linear infinite; }
+@keyframes fly {
+  0% { transform: translate(0, 0) rotate(-4deg); }
+  25% { transform: translate(30vw, 4vh) rotate(3deg); }
+  50% { transform: translate(60vw, -2vh) rotate(-3deg); }
+  75% { transform: translate(90vw, 5vh) rotate(4deg); }
+  100% { transform: translate(calc(100vw + 240px), 0) rotate(-2deg); }
+}
+@media (prefers-reduced-motion: reduce) { .condor { animation: none; left: auto; right: 6%; } }
+
+.wrap { position: relative; z-index: 1; max-width: 660px; margin: 0 auto; display: grid; gap: 20px; }
+
+/* 卷轴 */
+.scroll {
+  position: relative;
+  background: var(--paper-2);
+  padding: 34px clamp(20px, 5vw, 44px) 30px;
+  box-shadow: 0 1px 0 var(--mist), 0 18px 40px -24px rgba(0,0,0,.45);
+}
+.scroll::before, .scroll::after {
+  content: ""; position: absolute; left: -10px; right: -10px; height: 10px;
+  background: linear-gradient(var(--ink), var(--ink-soft));
+  border-radius: 5px;
+}
+.scroll::before { top: -6px; }
+.scroll::after { bottom: -6px; }
+
+/* 题头 */
+.masthead { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.masthead h1 {
+  font-family: var(--font-brush); font-weight: 400; margin: 0;
+  font-size: clamp(44px, 11vw, 72px); line-height: 1; letter-spacing: .04em;
+}
+.masthead .sub { margin: 10px 0 0; color: var(--ink-soft); font-size: 15px; letter-spacing: .2em; }
+.vertical {
+  writing-mode: vertical-rl; font-family: var(--font-brush); font-size: 20px; color: var(--ink-soft);
+  letter-spacing: .25em; line-height: 1.2; flex: none; border-left: 1px solid var(--mist); padding-left: 10px;
+}
+.seal {
+  display: inline-grid; place-items: center; color: var(--cinnabar);
+  border: 2.5px solid var(--cinnabar); border-radius: 4px; font-family: var(--font-brush);
+  padding: 4px 6px; line-height: 1.05; transform: rotate(-6deg);
+}
+.dedication { display: flex; align-items: center; gap: 14px; margin-top: 26px; }
+.dedication .seal { font-size: 20px; width: 52px; height: 52px; writing-mode: vertical-rl; }
+.dedication p { margin: 0; color: var(--ink-soft); }
+.dedication strong { color: var(--ink); font-weight: 600; }
+
+.rules { margin: 24px 0 0; padding: 16px 0 0; border-top: 1px dashed var(--mist); display: grid; gap: 4px; color: var(--ink-soft); font-size: 15px; }
+.rules b { color: var(--ink); font-weight: 600; }
+
+.btn {
+  font: inherit; font-family: var(--font-brush); font-size: 24px; letter-spacing: .12em;
+  background: var(--ink); color: var(--paper-2); border: 0; cursor: pointer;
+  padding: 8px 28px 6px; border-radius: 2px; transition: transform .15s ease, background .2s;
+}
+.btn:hover { background: var(--jade); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible, .opt:focus-visible { outline: 3px solid var(--cinnabar); outline-offset: 3px; }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn.ghost:hover { color: var(--jade); box-shadow: inset 0 0 0 1.5px var(--jade); }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+
+/* 进度：二十颗墨点 */
+.progress { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink-soft); }
+.dot.ok { background: var(--jade); border-color: var(--jade); }
+.dot.no { background: var(--cinnabar); border-color: var(--cinnabar); }
+.dot.now { border-color: var(--ink); box-shadow: 0 0 0 3px var(--mist); }
+.topline { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+.chapter { font-family: var(--font-brush); font-size: 30px; line-height: 1; }
+.chapter small { font-family: var(--font-body); font-size: 13px; color: var(--ink-soft); letter-spacing: .15em; margin-left: 10px; }
+.score-now { font-size: 14px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+.q { font-size: clamp(19px, 4.6vw, 22px); font-weight: 600; line-height: 1.6; margin: 0 0 22px; text-wrap: balance; }
+.tag { display: inline-block; font-size: 12px; font-weight: 400; letter-spacing: .2em; color: var(--jade); border: 1px solid var(--jade); padding: 0 6px; margin-right: 8px; vertical-align: 3px; }
+
+.opts { display: grid; gap: 10px; }
+.opts.tf { grid-template-columns: 1fr 1fr; }
+.opt {
+  font: inherit; text-align: left; cursor: pointer; color: var(--ink);
+  background: transparent; border: 0; border-left: 3px solid var(--ink-soft);
+  padding: 10px 14px; display: flex; gap: 12px; align-items: baseline;
+  background-image: linear-gradient(90deg, var(--mist), transparent 85%);
+  background-size: 0% 100%; background-repeat: no-repeat; transition: background-size .35s ease, border-color .2s;
+  min-width: 0;
+}
+.opt:hover:not(:disabled) { background-size: 100% 100%; border-left-color: var(--ink); }
+.opt .k { font-family: var(--font-brush); font-size: 22px; line-height: 1; color: var(--ink-soft); flex: none; width: 1.2em; }
+.opts.tf .opt { justify-content: center; border-left: 0; box-shadow: inset 0 0 0 1.5px var(--ink-soft); font-family: var(--font-brush); font-size: 30px; padding: 10px; }
+.opts.tf .opt .k { display: none; }
+.opt:disabled { cursor: default; }
+.opt.right { border-left-color: var(--jade); background-size: 100% 100%; background-image: linear-gradient(90deg, color-mix(in srgb, var(--jade) 22%, transparent), transparent 90%); }
+.opt.wrong { border-left-color: var(--cinnabar); color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--cinnabar); }
+.opts.tf .opt.right { box-shadow: inset 0 0 0 2px var(--jade); color: var(--jade); }
+.opts.tf .opt.wrong { box-shadow: inset 0 0 0 2px var(--cinnabar); }
+.opt.faded { opacity: .45; }
+
+.verdict { display: flex; gap: 16px; align-items: flex-start; margin-top: 24px; padding-top: 18px; border-top: 1px dashed var(--mist); }
+.verdict .seal { font-size: 30px; width: 58px; height: 58px; flex: none; animation: stamp .35s cubic-bezier(.2,1.6,.4,1) both; }
+.verdict .seal.ok { color: var(--jade); border-color: var(--jade); }
+@keyframes stamp { from { transform: scale(1.8) rotate(-14deg); opacity: 0; } to { transform: scale(1) rotate(-6deg); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .verdict .seal { animation: none; } }
+.verdict p { margin: 0; color: var(--ink-soft); font-size: 15px; min-width: 0; }
+.verdict p b { color: var(--ink); }
+
+/* 结果 */
+.result-head { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.big { font-family: var(--font-brush); font-size: clamp(64px, 18vw, 96px); line-height: 1; font-variant-numeric: tabular-nums; }
+.big small { font-size: .38em; color: var(--ink-soft); }
+.rank .seal { font-size: 26px; padding: 6px 10px; }
+.rank p { margin: 10px 0 0; color: var(--ink-soft); }
+.review { margin-top: 26px; display: grid; gap: 14px; }
+.review h2 { font-family: var(--font-brush); font-weight: 400; font-size: 26px; margin: 0; }
+.review-item { border-left: 3px solid var(--cinnabar); padding: 4px 0 4px 14px; font-size: 15px; }
+.review-item .rq { font-weight: 600; }
+.review-item .ra { color: var(--ink-soft); }
+.review-item .ra b { color: var(--jade); }
+.footer { text-align: center; color: var(--ink-soft); font-size: 13px; letter-spacing: .15em; }
+
+@media (max-width: 460px) {
+  .vertical { display: none; }
+  .opts.tf .opt { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+
+<canvas id="mountains" aria-hidden="true"></canvas>
+<svg class="condor" viewBox="0 0 120 50" aria-hidden="true"><path fill="currentColor" d="M60 26c-3-2-6-2-9-1-8-9-22-17-46-18 10 4 18 9 24 15-7-1-14 0-20 3 9 0 18 2 25 6 4 2 8 4 12 4l-4 7 6-4 2 6 2-6 6 4-4-7c4 0 8-2 12-4 7-4 16-6 25-6-6-3-13-4-20-3 6-6 14-11 24-15-24 1-38 9-46 18-3-1-6-1-9 1z"/><circle cx="60" cy="23" r="2.4" fill="currentColor"/></svg>
+
+<main class="wrap">
+  <section class="scroll" id="stage" aria-live="polite"></section>
+  <p class="footer">金庸《神雕侠侣》· 二十回江湖问答</p>
+</main>
+
+<script>
+const QUESTIONS = [
+  { t: "mc", q: "杨过的亲生父亲是谁？", o: ["杨康", "杨铁心", "郭靖", "欧阳锋"], a: 0,
+    e: "杨过是<b>杨康</b>与穆念慈之子。“过”这个名字和“改之”这个字，都是郭靖替他取的，盼他能改父亲的过错。" },
+  { t: "mc", q: "郭靖最早把杨过送到哪个门派学艺？", o: ["全真教", "古墓派", "丐帮", "桃花岛"], a: 0,
+    e: "郭靖带杨过上终南山重阳宫拜入<b>全真教</b>，分在赵志敬门下，受尽欺负，后来才逃进了古墓。" },
+  { t: "tf", q: "小龙女的师父，就是古墓派的祖师林朝英。", a: false,
+    e: "<b>错</b>。林朝英是古墓派祖师，小龙女的师父是林朝英当年的贴身丫鬟。" },
+  { t: "mc", q: "小龙女的师姐、被逐出古墓的女魔头是谁？", o: ["李莫愁", "公孙绿萼", "程英", "陆无双"], a: 0,
+    e: "师姐是<b>李莫愁</b>。陆无双后来被她掳去当了徒弟，程英和陆无双是表姐妹。" },
+  { t: "tf", q: "欧阳锋曾收杨过为义子，还传给他蛤蟆功。", a: true,
+    e: "<b>对</b>。疯癫的欧阳锋认杨过作“孩子”，杨过也叫他爸爸，学到了蛤蟆功。" },
+  { t: "mc", q: "在古墓里，小龙女让杨过睡在什么上面练功？", o: ["寒玉床", "千年石棺", "绳子", "玄冰台"], a: 0,
+    e: "是<b>寒玉床</b>，睡在上面练内功，一年抵得上平常十年。至于“睡在一根绳子上”，那是小龙女自己的功夫。" },
+  { t: "tf", q: "李莫愁的外号是“赤练仙子”。", a: true,
+    e: "<b>对</b>。她武功狠辣，常用冰魄银针和五毒神掌，江湖人称“赤练仙子”。" },
+  { t: "mc", q: "杨过和小龙女在绝情谷中了一种毒，一动情就心痛如绞，这是什么毒？", o: ["情花毒", "冰魄银针毒", "五毒神掌毒", "蛇毒"], a: 0,
+    e: "是<b>情花毒</b>。被情花刺伤后，只要动了相思之念，便痛不可当。" },
+  { t: "mc", q: "绝情谷的谷主是谁？", o: ["公孙止", "金轮法王", "霍都", "尹克西"], a: 0,
+    e: "谷主是<b>公孙止</b>，他想逼小龙女嫁给自己。金轮法王是蒙古国师，霍都是他的徒弟。" },
+  { t: "tf", q: "公孙绿萼是绝情谷谷主公孙止的女儿。", a: true,
+    e: "<b>对</b>。公孙绿萼暗中喜欢杨过，最后为了给他换解药，死在了父亲剑下。" },
+  { t: "mc", q: "杨过的右臂是被谁砍断的？", o: ["郭芙", "李莫愁", "金轮法王", "公孙止"], a: 0,
+    e: "是郭靖、黄蓉的女儿<b>郭芙</b>。她一怒之下挥剑，斩断了杨过的右臂。" },
+  { t: "mc", q: "断臂后，神雕把杨过带到剑冢。那柄玄铁重剑原本属于谁？", o: ["独孤求败", "林朝英", "王重阳", "黄药师"], a: 0,
+    e: "剑冢主人是<b>独孤求败</b>。神雕是他的旧伴，带着杨过练成了“重剑无锋，大巧不工”的功夫。" },
+  { t: "tf", q: "郭芙最后嫁给了武敦儒。", a: false,
+    e: "<b>错</b>。武氏兄弟都追求过她，但郭芙最后嫁的是丐帮帮主<b>耶律齐</b>。" },
+  { t: "mc", q: "小龙女在断肠崖留字，约杨过多少年后再相见？", o: ["十六年", "十年", "十八年", "二十年"], a: 0,
+    e: "是<b>十六年</b>。她在石壁上刻下十六年后在此重会之约，然后纵身跳下了断肠崖。" },
+  { t: "mc", q: "杨过在思念小龙女的那些年里自创了一套掌法，叫什么？", o: ["黯然销魂掌", "降龙十八掌", "落英神剑掌", "五毒神掌"], a: 0,
+    e: "是<b>黯然销魂掌</b>，名字取自“黯然销魂者，唯别而已矣”。降龙十八掌是郭靖的，落英神剑掌是桃花岛的。" },
+  { t: "tf", q: "郭襄十六岁生日那天，杨过为她送上了三份大礼。", a: true,
+    e: "<b>对</b>。其中一份是烧掉了蒙古大军囤在南阳的粮草，郭襄从此对这位大哥哥念念不忘。" },
+  { t: "mc", q: "襄阳大战时，杨过用什么击毙了蒙古大汗蒙哥？", o: ["一块飞石", "玄铁重剑", "黯然销魂掌", "金轮"], a: 0,
+    e: "杨过随手掷出<b>一块石子</b>，正中蒙哥，蒙古大军因此退兵，襄阳之围得解。" },
+  { t: "tf", q: "第三次华山论剑后，郭靖被称为“北丐”。", a: false,
+    e: "<b>错</b>。“北丐”是洪七公的旧称号。新五绝里郭靖是<b>北侠</b>。" },
+  { t: "mc", q: "新五绝排定后，杨过得到的称号是什么？", o: ["西狂", "西毒", "东邪", "中顽童"], a: 0,
+    e: "杨过是<b>西狂</b>。新五绝是东邪黄药师、西狂杨过、南僧一灯、北侠郭靖、中顽童周伯通。" },
+  { t: "tf", q: "十六年后，杨过跳下断肠崖，在谷底与小龙女重逢。", a: true,
+    e: "<b>对</b>。小龙女这十六年一直住在谷底寒潭边。杨过等不到人，跳崖寻她，两人终于团圆。" }
+];
+const NUM = "一二三四五六七八九十";
+function cn(n) { // 1..20
+  if (n <= 10) return n === 10 ? "十" : NUM[n - 1];
+  if (n === 20) return "二十";
+  return "十" + NUM[n - 11];
+}
+const RANKS = [
+  { min: 20, name: "西狂再世", note: "二十回全对。这本书你读得比杨过练剑还认真。" },
+  { min: 17, name: "神雕大侠", note: "只差几步就能和杨过并肩论剑了。" },
+  { min: 13, name: "古墓传人", note: "剧情大半都记得，再翻翻后半部会更稳。" },
+  { min: 8,  name: "全真小道", note: "江湖路才走到一半，去重阳宫再练练吧。" },
+  { min: 0,  name: "初入江湖", note: "古墓门外的少年，回去再读一遍原著，下回再来。" }
+];
+
+const stage = document.getElementById("stage");
+let state = { screen: "start", i: 0, answers: [], order: [] };
+
+function shuffle(arr) { const a = arr.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function newOrders() { return QUESTIONS.map(q => q.t === "mc" ? shuffle([0, 1, 2, 3]) : null); }
+function score() { return state.answers.filter(x => x && x.ok).length; }
+
+function render() {
+  if (state.screen === "start") return renderStart();
+  if (state.screen === "quiz") return renderQuiz();
+  renderResult();
+}
+
+function renderStart() {
+  stage.innerHTML = `
+    <div class="masthead">
+      <div>
+        <h1>神雕侠侣</h1>
+        <p class="sub">江湖问答 · 二十回</p>
+      </div>
+      <div class="vertical">问世间情为何物</div>
+    </div>
+    <div class="dedication">
+      <span class="seal" aria-hidden="true">少侠</span>
+      <p>此卷赠 <strong>Alfred</strong>。<br>从杨过入全真教，到断肠崖下十六年之约，看你记得多少。</p>
+    </div>
+    <div class="rules">
+      <span><b>二十回</b>：十二道选择题，八道判断题</span>
+      <span>每题只能作答一次，答完即见对错与出处</span>
+      <span>全部答完，按得分封你一个江湖名号</span>
+    </div>
+    <div class="actions"><button class="btn" id="go">入谷答题</button></div>`;
+  document.getElementById("go").onclick = () => { state = { screen: "quiz", i: 0, answers: [], order: newOrders() }; render(); };
+}
+
+function renderQuiz() {
+  const i = state.i, Q = QUESTIONS[i], ans = state.answers[i];
+  const dots = QUESTIONS.map((_, k) => {
+    const a = state.answers[k];
+    return `<span class="dot ${a ? (a.ok ? "ok" : "no") : ""} ${k === i ? "now" : ""}"></span>`;
+  }).join("");
+  let opts;
+  if (Q.t === "mc") {
+    const order = state.order[i];
+    opts = `<div class="opts">` + order.map((oi, pos) => {
+      let cls = "";
+      if (ans) { if (oi === Q.a) cls = "right"; else if (oi === ans.pick) cls = "wrong"; else cls = "faded"; }
+      return `<button class="opt ${cls}" data-v="${oi}" ${ans ? "disabled" : ""}><span class="k">${"甲乙丙丁"[pos]}</span><span>${Q.o[oi]}</span></button>`;
+    }).join("") + `</div>`;
+  } else {
+    opts = `<div class="opts tf">` + [true, false].map(v => {
+      let cls = "";
+      if (ans) { if (v === Q.a) cls = "right"; else if (v === ans.pick) cls = "wrong"; else cls = "faded"; }
+      return `<button class="opt ${cls}" data-v="${v}" ${ans ? "disabled" : ""}><span class="k"></span><span>${v ? "对" : "错"}</span></button>`;
+    }).join("") + `</div>`;
+  }
+  const verdict = ans ? `
+    <div class="verdict">
+      <span class="seal ${ans.ok ? "ok" : ""}">${ans.ok ? "答对" : "答错"}</span>
+      <p>${Q.e}</p>
+    </div>
+    <div class="actions"><button class="btn" id="next">${i === QUESTIONS.length - 1 ? "看江湖名号" : "下一回"}</button></div>` : "";
+
+  stage.innerHTML = `
+    <div class="topline">
+      <div class="chapter">第${cn(i + 1)}回<small>${i + 1} / ${QUESTIONS.length}</small></div>
+      <div class="score-now">已答对 ${score()} 题</div>
+    </div>
+    <div class="progress" aria-label="答题进度">${dots}</div>
+    <p class="q" style="margin-top:22px"><span class="tag">${Q.t === "mc" ? "选择" : "判断"}</span>${Q.q}</p>
+    ${opts}
+    ${verdict}`;
+
+  stage.querySelectorAll(".opt:not(:disabled)").forEach(b => b.onclick = () => {
+    const raw = b.dataset.v;
+    const pick = Q.t === "mc" ? Number(raw) : raw === "true";
+    state.answers[i] = { pick, ok: pick === Q.a };
+    render();
+    const nx = document.getElementById("next"); if (nx) nx.focus({ preventScroll: true });
+  });
+  const nx = document.getElementById("next");
+  if (nx) nx.onclick = () => {
+    if (i === QUESTIONS.length - 1) state.screen = "result"; else state.i++;
+    render();
+    stage.scrollIntoView({ block: "start", behavior: "smooth" });
+  };
+}
+
+function renderResult() {
+  const s = score();
+  const r = RANKS.find(x => s >= x.min);
+  const wrong = QUESTIONS.map((Q, k) => ({ Q, k, a: state.answers[k] })).filter(x => x.a && !x.a.ok);
+  const review = wrong.length ? `
+    <div class="review">
+      <h2>错题回顾</h2>
+      ${wrong.map(({ Q, k }) => `
+        <div class="review-item">
+          <div class="rq">第${cn(k + 1)}回　${Q.q}</div>
+          <div class="ra">正确答案：<b>${Q.t === "mc" ? Q.o[Q.a] : (Q.a ? "对" : "错")}</b></div>
+        </div>`).join("")}
+    </div>` : "";
+  stage.innerHTML = `
+    <div class="topline"><div class="chapter">卷终<small>Alfred 的成绩</small></div></div>
+    <div class="result-head">
+      <div class="big">${s}<small> / 20</small></div>
+      <div class="rank">
+        <span class="seal">${r.name}</span>
+        <p>${r.note}</p>
+      </div>
+    </div>
+    ${review}
+    <div class="actions">
+      <button class="btn" id="again">再闯一次</button>
+      <button class="btn ghost" id="home">回到卷首</button>
+    </div>`;
+  document.getElementById("again").onclick = () => { state = { screen: "quiz", i: 0, answers: [], order: newOrders() }; render(); };
+  document.getElementById("home").onclick = () => { state = { screen: "start", i: 0, answers: [], order: [] }; render(); };
+}
+
+/* 水墨远山 */
+const cv = document.getElementById("mountains"), ctx = cv.getContext("2d");
+function token(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+function seeded(seed) { return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+function drawMountains() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = innerWidth, H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  const ink = token("--ink-soft"), jade = token("--jade");
+  const layers = [
+    { base: .58, amp: .16, alpha: .10, color: ink, seed: 7 },
+    { base: .70, amp: .14, alpha: .16, color: jade, seed: 19 },
+    { base: .82, amp: .10, alpha: .26, color: ink, seed: 41 }
+  ];
+  for (const L of layers) {
+    const rnd = seeded(L.seed);
+    const peaks = []; let x = -40;
+    while (x < W + 80) { peaks.push([x, H * (L.base - L.amp * (0.3 + rnd() * 0.7))]); x += 90 + rnd() * 160; }
+    ctx.beginPath(); ctx.moveTo(-40, H);
+    ctx.lineTo(peaks[0][0], peaks[0][1]);
+    for (let k = 1; k < peaks.length; k++) {
+      const [px, py] = peaks[k - 1], [cx, cy] = peaks[k];
+      const mx = (px + cx) / 2, my = Math.max(py, cy) + 30 + rnd() * 50;
+      ctx.quadraticCurveTo(px + (mx - px) * .6, py + 10, mx, my);
+      ctx.quadraticCurveTo(cx - (cx - mx) * .6, cy + 10, cx, cy);
+    }
+    ctx.lineTo(W + 80, H); ctx.closePath();
+    const g = ctx.createLinearGradient(0, H * (L.base - L.amp), 0, H);
+    ctx.globalAlpha = L.alpha; g.addColorStop(0, L.color); g.addColorStop(1, "transparent");
+    ctx.fillStyle = g; ctx.fill(); ctx.globalAlpha = 1;
+  }
+}
+drawMountains();
+addEventListener("resize", drawMountains);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawMountains);
+new MutationObserver(drawMountains).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+/* 页面更新时保留答题进度 */
+window.claude?.hot?.snapshot?.(() => state);
+function start(saved) { if (saved && saved.screen) state = saved; render(); }
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+
+</body>
+</html>
