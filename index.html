@@ -177,7 +177,11 @@ body {
 .level.hell { background: var(--cinnabar); color: var(--paper-2); box-shadow: none; position: relative; }
 .level.hell .lv-desc { color: color-mix(in srgb, var(--paper-2) 82%, transparent); }
 .level.hell:hover { background: color-mix(in srgb, var(--cinnabar) 80%, var(--ink)); }
-.level.hell::after { content: "新"; position: absolute; right: 14px; top: 12px; font-family: var(--font-brush); color: var(--cinnabar); border: 2px solid var(--paper-2); padding: 0 5px; transform: rotate(-8deg); font-size: 18px; background: var(--paper-2); }
+.level.doom { background: var(--ink); color: var(--paper-2); box-shadow: inset 0 0 0 3px var(--cinnabar); position: relative; }
+.level.doom .lv-name { color: var(--cinnabar); font-size: 32px; }
+.level.doom .lv-desc { color: color-mix(in srgb, var(--paper-2) 78%, transparent); }
+.level.doom:hover { background: color-mix(in srgb, var(--ink) 85%, var(--cinnabar)); }
+.level.doom::after { content: "新"; position: absolute; right: 14px; top: 12px; font-family: var(--font-brush); color: var(--cinnabar); border: 2px solid var(--paper-2); padding: 0 5px; transform: rotate(-8deg); font-size: 18px; background: var(--paper-2); }
 .footer { text-align: center; color: var(--ink-soft); font-size: 13px; letter-spacing: .15em; }
 
 @media (max-width: 460px) {
@@ -194,7 +198,7 @@ body {
 
 <main class="wrap">
   <section class="scroll" id="stage" aria-live="polite"></section>
-  <p class="footer">金庸《神雕侠侣》· 三卷六十回江湖问答</p>
+  <p class="footer">金庸《神雕侠侣》· 四卷八十回江湖问答</p>
 </main>
 
 <script>
@@ -344,10 +348,60 @@ const HELL_RANKS = [
   { min: 10, name: "绝情谷客", note: "闯过了一半机关，剩下的藏在书页角落里。" },
   { min: 0,  name: "坠落断肠崖", note: "地狱篇本来就是给读过好几遍的人准备的，答对几题已经不简单。" }
 ];
+const DOOM = [
+  { t: "mc", q: "小龙女随身的独门兵刃是什么？", o: ["金铃索", "冰魄银针", "拂尘", "软鞭"], a: 0,
+    e: "是<b>金铃索</b>：一条白绸带，末端系着金铃，可以隔空点穴。拂尘是李莫愁用的。" },
+  { t: "mc", q: "古墓门口那块一旦放下、墓门就再也打不开的巨石叫什么？", o: ["断龙石", "千斤闸", "镇墓石", "龙门石"], a: 0,
+    e: "叫<b>断龙石</b>。这是王重阳修墓时留下的机关，一放下，从外面就再也进不来。" },
+  { t: "mc", q: "古墓石棺盖内刻着“玉女心经，技压全真”，下一句是什么？", o: ["重阳一生，不弱于人", "古墓一派，天下无双", "全真七子，不过尔尔", "九阴真经，胜之一筹"], a: 0,
+    e: "是<b>重阳一生，不弱于人</b>。王重阳不服输，特地在石棺里留下这十六个字。" },
+  { t: "mc", q: "李莫愁的大弟子是谁？", o: ["洪凌波", "陆无双", "程英", "公孙绿萼"], a: 0,
+    e: "大弟子是<b>洪凌波</b>。陆无双是后来被她掳去的。" },
+  { t: "mc", q: "陆无双从师父李莫愁那里偷走了什么？", o: ["《五毒秘传》", "《玉女心经》", "《九阴真经》", "打狗棒谱"], a: 0,
+    e: "偷的是记载毒药与解药的<b>《五毒秘传》</b>，所以李莫愁一路追杀她。" },
+  { t: "mc", q: "杨过装傻护送陆无双时，陆无双管他叫什么？", o: ["傻蛋", "小贼", "臭小子", "杨大哥"], a: 0,
+    e: "叫他<b>傻蛋</b>，杨过就回叫她“媳妇儿”，一路斗嘴。" },
+  { t: "mc", q: "程英心里有杨过，一遍遍写下的是哪一句？", o: ["既见君子，云胡不喜", "问世间情为何物", "关关雎鸠，在河之洲", "蒹葭苍苍，白露为霜"], a: 0,
+    e: "是《诗经》里的<b>既见君子，云胡不喜</b>，意思是见到了心上人，怎能不欢喜。" },
+  { t: "mc", q: "公孙止左手金刀、右手黑剑，使的武功叫什么？", o: ["阴阳倒乱刃法", "玉女素心剑法", "两仪剑法", "反两仪刀法"], a: 0,
+    e: "叫<b>阴阳倒乱刃法</b>，刀走剑路、剑走刀路，让人摸不清虚实。" },
+  { t: "mc", q: "霍都混进丐帮时用的化名是什么？", o: ["何师我", "何足道", "霍无名", "何必我"], a: 0,
+    e: "化名<b>何师我</b>，想夺丐帮帮主之位，鲁有脚就是被他害死的。" },
+  { t: "mc", q: "洪七公在华山上请杨过吃的“美味”是什么？", o: ["蜈蚣", "叫化鸡", "蛇羹", "蝎子"], a: 0,
+    e: "是华山雪地里的<b>蜈蚣</b>，去毒后炸来吃。杨过起初不敢下口，后来越吃越香。" },
+  { t: "tf", q: "神雕捉来怪蛇，让杨过吃下蛇胆，杨过的内力因此大增。", a: true,
+    e: "<b>对</b>。靠着这些蛇胆，杨过断臂之后力气不减反增，才使得动玄铁重剑。" },
+  { t: "mc", q: "剑冢石刻上，独孤求败怎么称呼自己？", o: ["剑魔", "剑圣", "剑神", "剑痴"], a: 0,
+    e: "自称<b>剑魔</b>：“剑魔独孤求败既无敌于天下，乃埋剑于斯。”" },
+  { t: "mc", q: "剑冢第一柄利剑，独孤求败弱冠前用它与谁争锋？", o: ["河朔群雄", "江南七怪", "全真七子", "西域群魔"], a: 0,
+    e: "石刻写的是：凌厉刚猛，无坚不摧，弱冠前以之与<b>河朔群雄</b>争锋。" },
+  { t: "mc", q: "原著里说，玄铁重剑大约有多重？", o: ["近七十斤", "三十来斤", "整整一百斤", "二十来斤"], a: 0,
+    e: "原文说玄铁剑<b>重近七十斤</b>。杨过后来改练木剑，体会以轻驭重。" },
+  { t: "tf", q: "独孤求败四十岁以后，专用玄铁重剑。", a: false,
+    e: "<b>错</b>。玄铁重剑是他四十岁<b>以前</b>用的。四十岁后不滞于物，草木竹石都可以当剑。" },
+  { t: "mc", q: "黯然销魂掌一共有几招？", o: ["十七招", "十八招", "十二招", "三十六招"], a: 0,
+    e: "一共<b>十七招</b>。十八掌是郭靖的降龙十八掌，别记混了。" },
+  { t: "tf", q: "黯然销魂掌里有一招叫“拖泥带水”。", a: true,
+    e: "<b>对</b>。同一套掌法里还有“行尸走肉”“倒行逆施”，招名个个透着失意。" },
+  { t: "tf", q: "神雕能载着杨过在天上飞。", a: false,
+    e: "<b>错</b>。神雕身躯沉重、翅膀短小，根本飞不起来，只能迈开大步奔跑。" },
+  { t: "mc", q: "为郭襄祝寿的“西山一窟鬼”，首领长须鬼是谁？", o: ["樊一翁", "马光佐", "潇湘子", "尹克西"], a: 0,
+    e: "是<b>樊一翁</b>。他原是公孙止的大弟子，离开绝情谷后成了西山一窟鬼的首领。" },
+  { t: "tf", q: "长须鬼樊一翁和大头鬼，最后都死在金轮法王手里。", a: true,
+    e: "<b>对</b>。这是书里少有的一次，写到天真的郭襄真正恨一个人。" }
+];
+const DOOM_RANKS = [
+  { min: 20, name: "无剑胜有剑", note: "灾难篇二十回全对，到了独孤求败的最后一层境界。" },
+  { min: 15, name: "草木竹石", note: "四十岁后的境界，离无剑胜有剑只差一步。" },
+  { min: 10, name: "重剑无锋", note: "大巧不工，根基扎实，细节还差些火候。" },
+  { min: 5,  name: "紫薇软剑", note: "剑走轻灵，可惜不少细节扔进了深谷。" },
+  { min: 0,  name: "凌厉刚猛", note: "独孤求败弱冠时的第一柄剑，也是从这里起步的。" }
+];
 const SETS = {
   easy: { name: "入门篇", qs: QUESTIONS },
   hard: { name: "高手篇", qs: HARD },
-  hell: { name: "地狱篇", qs: HELL, ranks: HELL_RANKS }
+  hell: { name: "地狱篇", qs: HELL, ranks: HELL_RANKS },
+  doom: { name: "灾难篇", qs: DOOM, ranks: DOOM_RANKS }
 };
 const HARD_TOP = { min: 20, name: "天下第六绝", note: "高手篇二十回全对。这份功力，可以和新五绝并列了。" };
 
@@ -375,15 +429,19 @@ function renderStart() {
     <div class="masthead">
       <div>
         <h1>神雕侠侣</h1>
-        <p class="sub">江湖问答 · 三卷六十回</p>
+        <p class="sub">江湖问答 · 四卷八十回</p>
       </div>
       <div class="vertical">问世间情为何物</div>
     </div>
     <div class="dedication">
       <span class="seal" aria-hidden="true">少侠</span>
-      <p>此卷赠 <strong>Alfred</strong>。<br>入门篇、高手篇都难不倒你？最后一卷是地狱篇，专挑书页角落里的细节。</p>
+      <p>此卷赠 <strong>Alfred</strong>。<br>前三卷都难不倒你？最后一卷是灾难篇，答对一半就算高手。</p>
     </div>
     <div class="levels">
+      <button class="level doom" id="go-doom">
+        <span class="lv-name">灾难篇</span>
+        <span class="lv-desc">剑冢石刻、古墓机关、配角的暗器和化名，几乎没人能全对</span>
+      </button>
       <button class="level hell" id="go-hell">
         <span class="lv-name">地狱篇</span>
         <span class="lv-desc">回目、配角、词句出处，读过三遍也未必全对</span>
@@ -402,6 +460,7 @@ function renderStart() {
       <span>每题只能作答一次，答完即见对错与出处</span>
       <span>全部答完，按得分封你一个江湖名号</span>
     </div>`;
+  document.getElementById("go-doom").onclick = () => begin("doom");
   document.getElementById("go-hell").onclick = () => begin("hell");
   document.getElementById("go-hard").onclick = () => begin("hard");
   document.getElementById("go-easy").onclick = () => begin("easy");
@@ -473,7 +532,7 @@ function renderResult() {
           <div class="ra">正确答案：<b>${Q.t === "mc" ? Q.o[Q.a] : (Q.a ? "对" : "错")}</b></div>
         </div>`).join("")}
     </div>` : "";
-  const other = state.level === "hard" ? "hell" : "hard";
+  const other = { easy: "hard", hard: "hell", hell: "doom", doom: "hell" }[state.level];
   stage.innerHTML = `
     <div class="topline"><div class="chapter">卷终<small>${SETS[state.level].name} · Alfred 的成绩</small></div></div>
     <div class="result-head">
