@@ -181,7 +181,11 @@ body {
 .level.doom .lv-name { color: var(--cinnabar); font-size: 32px; }
 .level.doom .lv-desc { color: color-mix(in srgb, var(--paper-2) 78%, transparent); }
 .level.doom:hover { background: color-mix(in srgb, var(--ink) 85%, var(--cinnabar)); }
-.level.doom::after { content: "新"; position: absolute; right: 14px; top: 12px; font-family: var(--font-brush); color: var(--cinnabar); border: 2px solid var(--paper-2); padding: 0 5px; transform: rotate(-8deg); font-size: 18px; background: var(--paper-2); }
+.level.apoc { background: linear-gradient(160deg, var(--ink) 35%, var(--cinnabar)); color: var(--paper-2); box-shadow: inset 0 0 0 1px var(--paper-2), 0 0 0 3px var(--ink); position: relative; padding-block: 18px; }
+.level.apoc .lv-name { font-size: 36px; letter-spacing: .08em; }
+.level.apoc .lv-desc { color: color-mix(in srgb, var(--paper-2) 82%, transparent); }
+.level.apoc:hover { background: linear-gradient(160deg, var(--ink) 15%, var(--cinnabar)); }
+.level.apoc::after { content: "新"; position: absolute; right: 14px; top: 12px; font-family: var(--font-brush); color: var(--cinnabar); border: 2px solid var(--paper-2); padding: 0 5px; transform: rotate(-8deg); font-size: 18px; background: var(--paper-2); }
 .footer { text-align: center; color: var(--ink-soft); font-size: 13px; letter-spacing: .15em; }
 
 @media (max-width: 460px) {
@@ -198,7 +202,7 @@ body {
 
 <main class="wrap">
   <section class="scroll" id="stage" aria-live="polite"></section>
-  <p class="footer">金庸《神雕侠侣》· 四卷八十回江湖问答</p>
+  <p class="footer">金庸《神雕侠侣》· 五卷一百回江湖问答</p>
 </main>
 
 <script>
@@ -397,11 +401,61 @@ const DOOM_RANKS = [
   { min: 5,  name: "紫薇软剑", note: "剑走轻灵，可惜不少细节扔进了深谷。" },
   { min: 0,  name: "凌厉刚猛", note: "独孤求败弱冠时的第一柄剑，也是从这里起步的。" }
 ];
+const APOC = [
+  { t: "mc", q: "李莫愁血洗陆家时，八岁的陆无双为什么能活下来？", o: ["身上带着李莫愁当年送给陆展元的锦帕", "身上戴着小龙女的金铃", "手里拿着全真教的令牌", "郭靖恰好赶到相救"], a: 0,
+    e: "因为她身上带着<b>李莫愁送给陆展元的那方锦帕</b>，李莫愁见帕留人。" },
+  { t: "mc", q: "陆无双走路一跛一拐，这伤是怎么来的？", o: ["小时候爬墙摘花摔伤，骨头接歪了", "被李莫愁一掌打断", "被武三通捏伤", "中了冰魄银针"], a: 0,
+    e: "是<b>小时候爬墙摘花摔下来</b>，骨头没接好，左脚比右脚短了约一寸。" },
+  { t: "tf", q: "杨过向柯镇恶打听父亲的死，听了含糊的回答，才误会是郭靖、黄蓉害死了杨康。", a: false,
+    e: "<b>错</b>。让杨过起误会的是<b>傻姑</b>。她神智如孩童，说得颠三倒四，杨过才以为是郭靖、黄蓉下的手。" },
+  { t: "tf", q: "陆冠英的妻子程瑶迦，师父是全真教的孙不二。", a: true,
+    e: "<b>对</b>。陆冠英是陆乘风之子，程瑶迦是清净散人<b>孙不二</b>的徒弟。" },
+  { t: "mc", q: "跟着金轮法王的高手尼摩星，是从哪里来的？", o: ["天竺", "波斯", "吐蕃", "回疆"], a: 0,
+    e: "尼摩星来自<b>天竺</b>。尹克西来自波斯，马光佐来自回疆。" },
+  { t: "mc", q: "尹克西家里祖孙三代，是做什么买卖的？", o: ["珠宝", "丝绸", "茶叶", "马匹"], a: 0,
+    e: "做<b>珠宝</b>生意，是在汴梁、长安一带卖珠宝的波斯大商人。" },
+  { t: "mc", q: "尹克西用的兵器是什么？", o: ["金龙鞭", "铁蛇", "熟铜棍", "钢扇"], a: 0,
+    e: "是镶满宝石的<b>金龙鞭</b>。铁蛇是尼摩星的，熟铜棍是马光佐的，钢扇是霍都的。" },
+  { t: "mc", q: "尼摩星后来失去了双腿，起因是什么？", o: ["踩中杨过设计的冰魄银针，中毒太深", "被玄铁重剑砍断", "掉进了情花丛", "被神雕啄伤"], a: 0,
+    e: "杨过设计让他<b>踩中李莫愁的冰魄银针</b>，毒入双腿，只能把腿截掉。" },
+  { t: "mc", q: "黄药师的弟子冯默风，隐居时干的是哪一行？", o: ["铁匠", "渔夫", "樵夫", "郎中"], a: 0,
+    e: "他是个<b>铁匠</b>，还曾拿烧红的铁器跟李莫愁拼斗，烫得她衣裳片片焦破。" },
+  { t: "tf", q: "裘千尺发现公孙止和一名婢女有私情后，逼公孙止亲手杀了那名婢女。", a: true,
+    e: "<b>对</b>。这件事让公孙止怀恨在心，后来才把裘千尺挑断手脚筋，扔进了地洞。" },
+  { t: "mc", q: "裘千尺在江湖上的绰号是什么？", o: ["铁掌莲花", "铁掌水上漂", "赤练仙子", "千手人屠"], a: 0,
+    e: "是<b>铁掌莲花</b>。“铁掌水上漂”是她哥哥裘千仞，“千手人屠”是彭连虎。" },
+  { t: "tf", q: "到绝情谷研究情花的天竺神僧，是被金轮法王打死的。", a: false,
+    e: "<b>错</b>。天竺神僧死在<b>李莫愁的冰魄银针</b>之下。" },
+  { t: "mc", q: "郭芙斩断杨过右臂时，手里拿的是哪柄剑？", o: ["淑女剑", "君子剑", "玄铁重剑", "紫薇软剑"], a: 0,
+    e: "是杨过从绝情谷带出来的<b>淑女剑</b>。" },
+  { t: "mc", q: "郭芙误伤正在运功疗伤的小龙女，用的是什么暗器？", o: ["冰魄银针", "玉蜂针", "金针", "枣核钉"], a: 0,
+    e: "是她捡到的李莫愁的<b>冰魄银针</b>。这一针让小龙女毒入五脏，伏下了后来的十六年分离。" },
+  { t: "mc", q: "是谁在铁枪庙，把杨康生前的所作所为和死因告诉了杨过？", o: ["柯镇恶", "郭靖", "黄蓉", "傻姑"], a: 0,
+    e: "是郭靖的师父<b>柯镇恶</b>。铁枪庙也正是杨康当年死去的地方。" },
+  { t: "mc", q: "鲁有脚是丐帮第几代帮主？", o: ["第二十代", "第十八代", "第十九代", "第二十一代"], a: 0,
+    e: "<b>第二十代</b>。洪七公是第十八代，黄蓉是第十九代。" },
+  { t: "mc", q: "郭襄的生日是哪一天？", o: ["九月二十四日", "四月初八", "八月十五", "正月初一"], a: 0,
+    e: "是<b>九月二十四日</b>。杨过为她十六岁生辰办的那场大礼，就在这一天。" },
+  { t: "tf", q: "郭襄用第二枚金针，求杨过在她十六岁生日那天来襄阳见她。", a: true,
+    e: "<b>对</b>。第一枚是看他的真面目，第二枚就是生辰相见。" },
+  { t: "tf", q: "全真教的赵志敬，最后是被玉蜂螫死的。", a: true,
+    e: "<b>对</b>。欺负过杨过的赵志敬，最后死在<b>玉蜂</b>的毒针下。" },
+  { t: "tf", q: "襄阳大战时，黄药师布下的是天罡北斗阵。", a: false,
+    e: "<b>错</b>。天罡北斗阵是全真教的阵法。黄药师布的是<b>二十八宿大阵</b>。" }
+];
+const APOC_RANKS = [
+  { min: 20, name: "神雕侠", note: "末日传奇二十回全对。这本书的每个角落，你都翻过了。" },
+  { min: 15, name: "襄阳守城人", note: "连配角的兵器和绰号都记得，襄阳城头有你一席。" },
+  { min: 10, name: "谷底十六年", note: "熬过了一半，剩下的答案还藏在谷底。" },
+  { min: 5,  name: "断肠崖边", note: "这一卷连书迷也常栽跟头，能站在崖边已经不错。" },
+  { min: 0,  name: "古墓门外", note: "末日传奇专考边角细节，答不出来很正常，再翻翻原著。" }
+];
 const SETS = {
   easy: { name: "入门篇", qs: QUESTIONS },
   hard: { name: "高手篇", qs: HARD },
   hell: { name: "地狱篇", qs: HELL, ranks: HELL_RANKS },
-  doom: { name: "灾难篇", qs: DOOM, ranks: DOOM_RANKS }
+  doom: { name: "灾难篇", qs: DOOM, ranks: DOOM_RANKS },
+  apoc: { name: "末日传奇", qs: APOC, ranks: APOC_RANKS }
 };
 const HARD_TOP = { min: 20, name: "天下第六绝", note: "高手篇二十回全对。这份功力，可以和新五绝并列了。" };
 
@@ -429,15 +483,19 @@ function renderStart() {
     <div class="masthead">
       <div>
         <h1>神雕侠侣</h1>
-        <p class="sub">江湖问答 · 四卷八十回</p>
+        <p class="sub">江湖问答 · 五卷一百回</p>
       </div>
       <div class="vertical">问世间情为何物</div>
     </div>
     <div class="dedication">
       <span class="seal" aria-hidden="true">少侠</span>
-      <p>此卷赠 <strong>Alfred</strong>。<br>前三卷都难不倒你？最后一卷是灾难篇，答对一半就算高手。</p>
+      <p>此卷赠 <strong>Alfred</strong>。<br>四卷都难不倒你？最后一卷是末日传奇，连配角的兵器、绰号、生日都要考。</p>
     </div>
     <div class="levels">
+      <button class="level apoc" id="go-apoc">
+        <span class="lv-name">末日传奇</span>
+        <span class="lv-desc">配角的来历、兵器、绰号，丐帮第几代，郭襄生日哪天</span>
+      </button>
       <button class="level doom" id="go-doom">
         <span class="lv-name">灾难篇</span>
         <span class="lv-desc">剑冢石刻、古墓机关、配角的暗器和化名，几乎没人能全对</span>
@@ -460,6 +518,7 @@ function renderStart() {
       <span>每题只能作答一次，答完即见对错与出处</span>
       <span>全部答完，按得分封你一个江湖名号</span>
     </div>`;
+  document.getElementById("go-apoc").onclick = () => begin("apoc");
   document.getElementById("go-doom").onclick = () => begin("doom");
   document.getElementById("go-hell").onclick = () => begin("hell");
   document.getElementById("go-hard").onclick = () => begin("hard");
@@ -532,7 +591,7 @@ function renderResult() {
           <div class="ra">正确答案：<b>${Q.t === "mc" ? Q.o[Q.a] : (Q.a ? "对" : "错")}</b></div>
         </div>`).join("")}
     </div>` : "";
-  const other = { easy: "hard", hard: "hell", hell: "doom", doom: "hell" }[state.level];
+  const other = { easy: "hard", hard: "hell", hell: "doom", doom: "apoc", apoc: "doom" }[state.level];
   stage.innerHTML = `
     <div class="topline"><div class="chapter">卷终<small>${SETS[state.level].name} · Alfred 的成绩</small></div></div>
     <div class="result-head">
