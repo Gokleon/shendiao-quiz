@@ -174,7 +174,10 @@ body {
 .level.hard { background: var(--ink); color: var(--paper-2); box-shadow: none; position: relative; }
 .level.hard .lv-desc { color: color-mix(in srgb, var(--paper-2) 75%, transparent); }
 .level.hard:hover { background: var(--jade); }
-.level.hard::after { content: "新"; position: absolute; right: 14px; top: 12px; font-family: var(--font-brush); color: var(--cinnabar); border: 2px solid var(--cinnabar); padding: 0 5px; transform: rotate(-8deg); font-size: 18px; background: var(--paper-2); }
+.level.hell { background: var(--cinnabar); color: var(--paper-2); box-shadow: none; position: relative; }
+.level.hell .lv-desc { color: color-mix(in srgb, var(--paper-2) 82%, transparent); }
+.level.hell:hover { background: color-mix(in srgb, var(--cinnabar) 80%, var(--ink)); }
+.level.hell::after { content: "新"; position: absolute; right: 14px; top: 12px; font-family: var(--font-brush); color: var(--cinnabar); border: 2px solid var(--paper-2); padding: 0 5px; transform: rotate(-8deg); font-size: 18px; background: var(--paper-2); }
 .footer { text-align: center; color: var(--ink-soft); font-size: 13px; letter-spacing: .15em; }
 
 @media (max-width: 460px) {
@@ -191,7 +194,7 @@ body {
 
 <main class="wrap">
   <section class="scroll" id="stage" aria-live="polite"></section>
-  <p class="footer">金庸《神雕侠侣》· 两卷四十回江湖问答</p>
+  <p class="footer">金庸《神雕侠侣》· 三卷六十回江湖问答</p>
 </main>
 
 <script>
@@ -293,9 +296,58 @@ const HARD = [
   { t: "tf", q: "郭襄用杨过给她的第一枚金针，求他摘下面具，让她看看真面目。", a: true,
     e: "<b>对</b>。杨过送她三枚金针，每枚可以要他做一件事，第一件就是摘下人皮面具。" }
 ];
+const HELL = [
+  { t: "mc", q: "小说第一回，嘉兴南湖上采莲少女唱的词，出自哪位词人？", o: ["欧阳修", "李清照", "辛弃疾", "柳永"], a: 0,
+    e: "是<b>欧阳修</b>的《蝶恋花》，“越女采莲秋水畔”。全书就从这首采莲曲开场。" },
+  { t: "mc", q: "《神雕侠侣》第一回的回目是什么？", o: ["风月无情", "故人之子", "求师终南", "活死人墓"], a: 0,
+    e: "第一回叫<b>风月无情</b>。后面几回依次是故人之子、求师终南、全真门下、活死人墓。" },
+  { t: "mc", q: "陆无双的父亲是谁？", o: ["陆立鼎", "陆展元", "陆乘风", "陆冠英"], a: 0,
+    e: "是<b>陆立鼎</b>，陆展元的弟弟。李莫愁找陆家寻仇时，陆立鼎夫妇都死在她手里。" },
+  { t: "tf", q: "武三娘为了救丈夫武三通，替他吸出伤口里的毒，自己中毒身亡。", a: true,
+    e: "<b>对</b>。武三通中了李莫愁的毒针，武三娘拼着性命替他吸毒，留下大武、小武两兄弟。" },
+  { t: "mc", q: "在全真教里带头欺负杨过的小道士，赵志敬的弟子，叫什么？", o: ["鹿清笃", "尹志平", "张志光", "祁志诚"], a: 0,
+    e: "是<b>鹿清笃</b>。杨过受不了他和赵志敬的欺压，才逃出重阳宫，误打误撞进了古墓。" },
+  { t: "mc", q: "霍都王子带人上终南山，是为了什么？", o: ["向小龙女求亲", "抢夺《九阴真经》", "刺杀丘处机", "找杨过报仇"], a: 0,
+    e: "是来<b>向小龙女求亲</b>，那天正好是小龙女十八岁生日。结果霍都铩羽而归。" },
+  { t: "tf", q: "活死人墓原本是林朝英修建的，王重阳和她打赌输了，才搬了进去。", a: false,
+    e: "<b>错</b>，反过来了。古墓是<b>王重阳</b>当年修来抗金用的，他打赌输给林朝英，才把古墓让给了她。" },
+  { t: "mc", q: "杨过在桃花岛时，黄蓉教了他什么？", o: ["读书识字", "落英神剑掌", "打狗棒法", "弹指神通"], a: 0,
+    e: "只教<b>读书识字</b>。黄蓉对杨康的儿子心存戒备，只给他讲《论语》一类的书，一招武功都不教。" },
+  { t: "tf", q: "黄蓉曾想把郭芙许配给杨过，郭靖却坚决反对。", a: false,
+    e: "<b>错</b>，正好相反。想把郭芙许给杨过的是<b>郭靖</b>，他念着和杨康的结义之情；黄蓉不太愿意。" },
+  { t: "mc", q: "大胜关英雄大宴，是在谁的庄子上举行的？", o: ["陆冠英", "郭靖", "耶律齐", "柯镇恶"], a: 0,
+    e: "在<b>陆冠英</b>的陆家庄。陆冠英是陆乘风的儿子，娶了程瑶迦。" },
+  { t: "mc", q: "金轮法王的兵器一共有几个轮子？", o: ["五个", "三个", "七个", "九个"], a: 0,
+    e: "<b>五个</b>：金、银、铜、铁、铅各一。" },
+  { t: "tf", q: "耶律齐的武功，是郭靖亲手教的。", a: false,
+    e: "<b>错</b>。耶律齐的师父是老顽童<b>周伯通</b>。" },
+  { t: "mc", q: "武修文后来娶了谁？", o: ["完颜萍", "耶律燕", "陆无双", "程英"], a: 0,
+    e: "武修文娶了<b>完颜萍</b>，哥哥武敦儒娶了耶律齐的妹妹耶律燕。" },
+  { t: "mc", q: "绝情谷里，拿自己一部长胡子当兵器的人是谁？", o: ["樊一翁", "公孙止", "尹克西", "马光佐"], a: 0,
+    e: "是公孙止的大弟子<b>樊一翁</b>，个子矮小，胡子却极长，甩起来能当软鞭使。" },
+  { t: "tf", q: "公孙止和裘千尺这对夫妻，最后一同跌进深渊死了。", a: true,
+    e: "<b>对</b>。两人纠缠着一起坠入地洞深处，同归于尽。" },
+  { t: "mc", q: "黄蓉之后接任丐帮帮主、后来被霍都暗害的是谁？", o: ["鲁有脚", "简长老", "彭长老", "梁长老"], a: 0,
+    e: "是<b>鲁有脚</b>。他死后，帮主之位由耶律齐接任。" },
+  { t: "mc", q: "为了让杨过熬过十六年，黄蓉编出哪位高人带走了小龙女？", o: ["南海神尼", "峨眉神尼", "普陀神尼", "天竺神僧"], a: 0,
+    e: "是<b>南海神尼</b>。黄蓉说神尼十六年来中原一次，杨过信了，才没有寻死。" },
+  { t: "mc", q: "小龙女在玉蜂的翅膀上刺了哪几个字？", o: ["我在绝情谷底", "十六年后再见", "过儿等我", "断肠崖下"], a: 0,
+    e: "是<b>我在绝情谷底</b>。她在谷底养着玉蜂，在蜂翅上刺字，盼着有一天能被人看到。" },
+  { t: "tf", q: "金轮法王的弟子达尔巴，认定杨过是金刚宗的大师兄转世，一直叫他“大师兄”。", a: true,
+    e: "<b>对</b>。憨直的达尔巴认定了这件事，对杨过一直恭恭敬敬。" },
+  { t: "mc", q: "全书最后一回的回目是什么？", o: ["华山之巅", "大战襄阳", "风陵夜话", "三枚金针"], a: 0,
+    e: "最后一回是<b>华山之巅</b>。另外三个也都是书里真实的回目，只是排在它前面。" }
+];
+const HELL_RANKS = [
+  { min: 20, name: "独孤求败", note: "地狱篇二十回全对。天下已无敌手，只好去剑冢埋剑了。" },
+  { min: 15, name: "华山论剑", note: "这么偏的细节都记得，够格上华山和五绝过招。" },
+  { min: 10, name: "绝情谷客", note: "闯过了一半机关，剩下的藏在书页角落里。" },
+  { min: 0,  name: "坠落断肠崖", note: "地狱篇本来就是给读过好几遍的人准备的，答对几题已经不简单。" }
+];
 const SETS = {
   easy: { name: "入门篇", qs: QUESTIONS },
-  hard: { name: "高手篇", qs: HARD }
+  hard: { name: "高手篇", qs: HARD },
+  hell: { name: "地狱篇", qs: HELL, ranks: HELL_RANKS }
 };
 const HARD_TOP = { min: 20, name: "天下第六绝", note: "高手篇二十回全对。这份功力，可以和新五绝并列了。" };
 
@@ -323,15 +375,19 @@ function renderStart() {
     <div class="masthead">
       <div>
         <h1>神雕侠侣</h1>
-        <p class="sub">江湖问答 · 两卷四十回</p>
+        <p class="sub">江湖问答 · 三卷六十回</p>
       </div>
       <div class="vertical">问世间情为何物</div>
     </div>
     <div class="dedication">
       <span class="seal" aria-hidden="true">少侠</span>
-      <p>此卷赠 <strong>Alfred</strong>。<br>入门篇已经被你全部答对，高手篇专考细节，看你还能不能全对。</p>
+      <p>此卷赠 <strong>Alfred</strong>。<br>入门篇、高手篇都难不倒你？最后一卷是地狱篇，专挑书页角落里的细节。</p>
     </div>
     <div class="levels">
+      <button class="level hell" id="go-hell">
+        <span class="lv-name">地狱篇</span>
+        <span class="lv-desc">回目、配角、词句出处，读过三遍也未必全对</span>
+      </button>
       <button class="level hard" id="go-hard">
         <span class="lv-name">高手篇</span>
         <span class="lv-desc">陆家血案、绝情谷、剑冢、风陵渡，二十道细节题</span>
@@ -342,10 +398,11 @@ function renderStart() {
       </button>
     </div>
     <div class="rules">
-      <span><b>每卷二十回</b>：十二道选择题，八道判断题</span>
+      <span><b>每卷二十回</b>：选择题、判断题混在一起</span>
       <span>每题只能作答一次，答完即见对错与出处</span>
       <span>全部答完，按得分封你一个江湖名号</span>
     </div>`;
+  document.getElementById("go-hell").onclick = () => begin("hell");
   document.getElementById("go-hard").onclick = () => begin("hard");
   document.getElementById("go-easy").onclick = () => begin("easy");
 }
@@ -405,7 +462,7 @@ function renderQuiz() {
 
 function renderResult() {
   const qs = QS(), s = score(), hard = state.level === "hard";
-  const r = (hard && s === qs.length) ? HARD_TOP : RANKS.find(x => s >= x.min);
+  const r = (hard && s === qs.length) ? HARD_TOP : (SETS[state.level].ranks || RANKS).find(x => s >= x.min);
   const wrong = qs.map((Q, k) => ({ Q, k, a: state.answers[k] })).filter(x => x.a && !x.a.ok);
   const review = wrong.length ? `
     <div class="review">
@@ -416,7 +473,7 @@ function renderResult() {
           <div class="ra">正确答案：<b>${Q.t === "mc" ? Q.o[Q.a] : (Q.a ? "对" : "错")}</b></div>
         </div>`).join("")}
     </div>` : "";
-  const other = hard ? "easy" : "hard";
+  const other = state.level === "hard" ? "hell" : "hard";
   stage.innerHTML = `
     <div class="topline"><div class="chapter">卷终<small>${SETS[state.level].name} · Alfred 的成绩</small></div></div>
     <div class="result-head">
