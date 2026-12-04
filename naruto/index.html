@@ -19,6 +19,7 @@
   --red: #B8322A;        /* 不合格 */
   --steel: #9AA3A8;      /* 护额铁片 */
   --sky-a: #F7C98B; --sky-b: #EFE9DC;
+  --roof: #1B1714;   /* 屋顶剪影 */
   --font-display: "ZCOOL QingKe HuangYou", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
@@ -26,13 +27,13 @@
   :root:not([data-theme="light"]) {
     --paper: #110F0D; --paper-2: #1A1714; --ink: #F0E9DE; --ink-soft: #A79D91; --mist: #2E2924;
     --orange: #FF8A33; --leaf: #7CC072; --red: #F0645A; --steel: #6F7A80;
-    --sky-a: #2A1A12; --sky-b: #110F0D; color-scheme: dark;
+    --sky-a: #2A1A12; --sky-b: #110F0D; --roof: #000000; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #110F0D; --paper-2: #1A1714; --ink: #F0E9DE; --ink-soft: #A79D91; --mist: #2E2924;
   --orange: #FF8A33; --leaf: #7CC072; --red: #F0645A; --steel: #6F7A80;
-  --sky-a: #2A1A12; --sky-b: #110F0D; color-scheme: dark;
+  --sky-a: #2A1A12; --sky-b: #110F0D; --roof: #000000; color-scheme: dark;
 }
 
 html, body { min-height: 100%; }
@@ -417,8 +418,8 @@ function buildScene() {
   s.globalAlpha = .55; s.fillStyle = token("--orange");
   s.beginPath(); s.arc(W * .8, H * .55, Math.min(W, H) * .12, 0, Math.PI * 2); s.fill(); s.globalAlpha = 1;
   // 屋顶剪影
-  const ink = token("--ink"), r = rnd(23);
-  [[.74, .1], [.82, .18]].forEach(([base, alpha]) => {
+  const ink = token("--roof"), r = rnd(23);
+  [[.74, .16], [.82, .3]].forEach(([base, alpha]) => {
     s.globalAlpha = alpha; s.fillStyle = ink; s.beginPath(); s.moveTo(0, H);
     let x = -10;
     while (x < W + 20) {
