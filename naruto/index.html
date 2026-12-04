@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>火影忍者忍者考试</title>
+<link rel="stylesheet" href="https://fonts.loli.net/css2?family=ZCOOL+QingKe+HuangYou&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+QingKe+HuangYou&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
+<style>
+/* 布局：黄昏下的忍者村屋顶与飘落的树叶做底，正中一卷任务卷轴；题头是一块护额，五十题按 下忍任务 / 中忍考试 / 上忍之路 三关排 */
+:root {
+  --paper: #EFE9DC;      /* 卷轴纸 */
+  --paper-2: #FAF6EE;
+  --ink: #1B1714;        /* 墨黑忍者服 */
+  --ink-soft: #6A625A;
+  --mist: #DED5C4;
+  --orange: #E8711C;     /* 橙色外套 */
+  --leaf: #3F7D3A;       /* 树叶绿 */
+  --red: #B8322A;        /* 不合格 */
+  --steel: #9AA3A8;      /* 护额铁片 */
+  --sky-a: #F7C98B; --sky-b: #EFE9DC;
+  --font-display: "ZCOOL QingKe HuangYou", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #110F0D; --paper-2: #1A1714; --ink: #F0E9DE; --ink-soft: #A79D91; --mist: #2E2924;
+    --orange: #FF8A33; --leaf: #7CC072; --red: #F0645A; --steel: #6F7A80;
+    --sky-a: #2A1A12; --sky-b: #110F0D; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #110F0D; --paper-2: #1A1714; --ink: #F0E9DE; --ink-soft: #A79D91; --mist: #2E2924;
+  --orange: #FF8A33; --leaf: #7CC072; --red: #F0645A; --steel: #6F7A80;
+  --sky-a: #2A1A12; --sky-b: #110F0D; color-scheme: dark;
+}
+
+html, body { min-height: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.7;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 72px; overflow-x: hidden;
+}
+#village { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.wrap { position: relative; z-index: 1; max-width: 660px; margin: 0 auto; display: grid; gap: 20px; }
+
+/* 任务卷轴 */
+.scroll { position: relative; background: var(--paper-2); padding: 30px clamp(20px, 5vw, 40px) 30px; box-shadow: 0 18px 40px -24px rgba(0,0,0,.5); border-left: 6px solid var(--orange); }
+.scroll::before, .scroll::after { content: ""; position: absolute; left: -16px; right: -10px; height: 12px; background: linear-gradient(var(--ink), var(--ink-soft)); border-radius: 6px; }
+.scroll::before { top: -7px; } .scroll::after { bottom: -7px; }
+
+/* 护额 */
+.headband { display: block; width: min(300px, 82%); height: auto; margin: 0 0 14px -6px; }
+.masthead h1 { font-family: var(--font-display); font-weight: 400; margin: 0; font-size: clamp(48px, 13vw, 80px); line-height: 1; letter-spacing: .04em; color: var(--ink); }
+.masthead h1 span { color: var(--orange); }
+.masthead .sub { margin: 10px 0 0; color: var(--ink-soft); font-size: 15px; letter-spacing: .18em; }
+.dedication { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
+.dedication p { margin: 0; color: var(--ink-soft); }
+.dedication strong { color: var(--ink); }
+.seal { display: inline-grid; place-items: center; color: var(--red); border: 3px solid var(--red); border-radius: 50%; font-family: var(--font-display); line-height: 1; transform: rotate(-10deg); }
+.dedication .seal { width: 58px; height: 58px; font-size: 22px; flex: none; color: var(--orange); border-color: var(--orange); }
+
+.stages { display: grid; gap: 8px; margin-top: 22px; }
+.stage { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 10px 14px; background: color-mix(in srgb, var(--mist) 55%, transparent); clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%); }
+.stage b { font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.1; }
+.stage:nth-child(1) b { color: var(--leaf); } .stage:nth-child(2) b { color: var(--orange); } .stage:nth-child(3) b { color: var(--red); }
+.stage span { color: var(--ink-soft); font-size: 14px; min-width: 0; }
+.stage em { font-style: normal; font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums; padding-right: 10px; }
+.rules { margin: 20px 0 0; padding: 14px 0 0; border-top: 2px dashed var(--mist); display: grid; gap: 2px; color: var(--ink-soft); font-size: 15px; }
+.rules b { color: var(--ink); }
+
+.btn { font: inherit; font-family: var(--font-display); font-size: 26px; letter-spacing: .1em; background: var(--orange); color: #1B1714; border: 0; cursor: pointer; padding: 10px 26px 8px; border-radius: 4px; display: inline-flex; align-items: center; gap: 12px; box-shadow: 0 4px 0 var(--ink); transition: transform .12s ease, box-shadow .12s ease; }
+.btn:hover .shuriken { transform: rotate(180deg); }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.btn:focus-visible, .opt:focus-visible, .xlink:focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
+.shuriken { width: 26px; height: 26px; transition: transform .5s ease; flex: none; }
+.btn.go .shuriken { animation: spin 3s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .btn.go .shuriken { animation: none; } }
+.actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
+
+.progress { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+.dot { width: 9px; height: 9px; transform: rotate(45deg); border: 1.5px solid var(--ink-soft); }
+.dot.gap { margin-left: 9px; }
+.dot.ok { background: var(--leaf); border-color: var(--leaf); }
+.dot.no { background: var(--red); border-color: var(--red); }
+.dot.now { border-color: var(--orange); background: var(--orange); box-shadow: 0 0 0 3px color-mix(in srgb, var(--orange) 30%, transparent); }
+.topline { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.chapter { font-family: var(--font-display); font-size: 32px; line-height: 1; }
+.chapter small { font-family: var(--font-body); font-size: 13px; color: var(--ink-soft); letter-spacing: .1em; margin-left: 10px; }
+.score-now { font-size: 14px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+.q { font-size: clamp(19px, 4.6vw, 22px); font-weight: 700; line-height: 1.55; margin: 22px 0; text-wrap: balance; }
+.tag { display: inline-block; font-size: 12px; font-weight: 500; letter-spacing: .15em; color: #1B1714; background: var(--orange); padding: 0 6px; margin-right: 8px; vertical-align: 3px; }
+.tag.tf { background: var(--leaf); color: var(--paper-2); }
+
+.opts { display: grid; gap: 10px; }
+.opts.tf { grid-template-columns: 1fr 1fr; }
+.opt { font: inherit; text-align: left; cursor: pointer; color: var(--ink); background: transparent; border: 2px solid var(--mist); border-radius: 4px; padding: 10px 14px; display: flex; gap: 12px; align-items: baseline; transition: border-color .15s, background .15s, transform .1s; min-width: 0; }
+.opt:hover:not(:disabled) { border-color: var(--orange); background: color-mix(in srgb, var(--orange) 8%, transparent); }
+.opt:active:not(:disabled) { transform: translateY(1px); }
+.opt .k { font-family: var(--font-display); font-size: 22px; line-height: 1; color: var(--orange); flex: none; width: 1.2em; }
+.opts.tf .opt { justify-content: center; font-family: var(--font-display); font-size: 30px; padding: 8px; }
+.opts.tf .opt .k { display: none; }
+.opt:disabled { cursor: default; }
+.opt.right { border-color: var(--leaf); background: color-mix(in srgb, var(--leaf) 14%, transparent); }
+.opt.wrong { border-color: var(--red); color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--red); }
+.opt.faded { opacity: .45; }
+
+.verdict { display: flex; gap: 18px; align-items: flex-start; margin-top: 22px; padding-top: 18px; border-top: 2px dashed var(--mist); }
+.verdict .seal { width: 66px; height: 66px; font-size: 20px; flex: none; animation: stamp .35s cubic-bezier(.2,1.6,.4,1) both; }
+.verdict .seal.ok { color: var(--leaf); border-color: var(--leaf); font-size: 24px; }
+@keyframes stamp { from { transform: scale(1.8) rotate(-24deg); opacity: 0; } to { transform: scale(1) rotate(-10deg); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .verdict .seal { animation: none; } }
+.verdict p { margin: 0; color: var(--ink-soft); font-size: 15px; min-width: 0; }
+.verdict p b { color: var(--ink); }
+
+.result-head { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.big { font-family: var(--font-display); font-size: clamp(64px, 18vw, 100px); line-height: 1; font-variant-numeric: tabular-nums; color: var(--orange); }
+.big small { font-size: .36em; color: var(--ink-soft); }
+.rank .label { font-size: 13px; color: var(--ink-soft); letter-spacing: .15em; }
+.rank .name { font-family: var(--font-display); font-size: 40px; line-height: 1.1; }
+.rank p { margin: 6px 0 0; color: var(--ink-soft); }
+.split { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; }
+.split div { padding: 8px 10px; border-top: 3px solid var(--leaf); font-size: 13px; color: var(--ink-soft); }
+.split div:nth-child(2) { border-top-color: var(--orange); } .split div:nth-child(3) { border-top-color: var(--red); }
+.split b { display: block; font-size: 20px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.review { margin-top: 24px; display: grid; gap: 12px; }
+.review h2 { font-family: var(--font-display); font-weight: 400; font-size: 28px; margin: 0; }
+.review-item { border-left: 4px solid var(--red); padding: 4px 0 4px 14px; font-size: 15px; }
+.review-item .rq { font-weight: 700; }
+.review-item .ra { color: var(--ink-soft); }
+.review-item .ra b { color: var(--leaf); }
+.footer { text-align: center; color: var(--ink-soft); font-size: 13px; letter-spacing: .1em; display: grid; gap: 6px; }
+.xlink { color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--orange); }
+.note { font-size: 12px; opacity: .8; }
+
+@media (max-width: 460px) { .split b { font-size: 18px; } .rank .name { font-size: 34px; } }
+</style>
+</head>
+<body>
+<canvas id="village" aria-hidden="true"></canvas>
+<main class="wrap">
+  <section class="scroll" id="stage" aria-live="polite"></section>
+  <p class="footer">
+    <span>《火影忍者》· 五十题忍者考试</span>
+    <span>其他题库：<a class="xlink" href="../">神雕侠侣</a>　<a class="xlink" href="../yitian/">倚天屠龙记</a></span>
+    <span class="note">粉丝自制问答，图形均为原创绘制，与官方无关</span>
+  </p>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="shuriken" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0l4.5 15.5L40 20l-15.5 4.5L20 40l-4.5-15.5L0 20l15.5-4.5z"/><circle cx="20" cy="20" r="3.2" style="fill:var(--orange)"/></symbol>
+  </defs>
+</svg>
+
+<script>
+const Q = [
+  // 下忍任务 1–15
+  { t: "mc", q: "鸣人体内封印着哪一只尾兽？", o: ["九尾", "一尾", "八尾", "六尾"], a: 0,
+    e: "是<b>九尾</b>。鸣人出生那天，九尾被封进了他的身体。" },
+  { t: "mc", q: "鸣人最爱吃的是什么？", o: ["一乐拉面", "烤肉", "三色团子", "饭团"], a: 0,
+    e: "当然是<b>一乐拉面</b>，他一有空就往拉面店跑。" },
+  { t: "mc", q: "第七班的带队上忍是谁？", o: ["旗木卡卡西", "迈特凯", "猿飞阿斯玛", "夕日红"], a: 0,
+    e: "是<b>旗木卡卡西</b>，总是迟到、手里总拿着一本小说。" },
+  { t: "mc", q: "第七班里，除了鸣人和佐助，还有谁？", o: ["春野樱", "日向雏田", "山中井野", "天天"], a: 0,
+    e: "是<b>春野樱</b>。" },
+  { t: "mc", q: "鸣人从小到大的梦想是什么？", o: ["成为火影", "成为最强的剑士", "离开木叶去旅行", "打败大蛇丸"], a: 0,
+    e: "他的梦想是<b>成为火影</b>，让全村人都认可他。" },
+  { t: "mc", q: "佐助的哥哥是谁？", o: ["宇智波鼬", "宇智波带土", "宇智波止水", "宇智波斑"], a: 0,
+    e: "是<b>宇智波鼬</b>。" },
+  { t: "mc", q: "鸣人最拿手、用得最多的忍术是哪一个？", o: ["多重影分身之术", "千鸟", "豪火球之术", "八门遁甲"], a: 0,
+    e: "是<b>多重影分身之术</b>，一下子变出几十上百个鸣人。" },
+  { t: "mc", q: "佐助的招牌雷遁忍术叫什么？", o: ["千鸟", "螺旋丸", "风遁·真空波", "影子模仿术"], a: 0,
+    e: "是<b>千鸟</b>，卡卡西亲手教他的。" },
+  { t: "mc", q: "自来也教会鸣人的是哪一招？", o: ["螺旋丸", "千鸟", "八卦六十四掌", "影子模仿术"], a: 0,
+    e: "是<b>螺旋丸</b>。千鸟是佐助的，八卦掌是日向家的，影子模仿术是奈良家的。" },
+  { t: "mc", q: "下面哪一位<b>不是</b>“传说中的三忍”？", o: ["旗木卡卡西", "自来也", "纲手", "大蛇丸"], a: 0,
+    e: "三忍是<b>自来也、纲手、大蛇丸</b>，卡卡西不在其中。" },
+  { t: "mc", q: "第五代火影是谁？", o: ["纲手", "自来也", "旗木卡卡西", "猿飞日斩"], a: 0,
+    e: "是三忍之一的<b>纲手</b>。" },
+  { t: "mc", q: "我爱罗来自哪个忍村？", o: ["砂隐村", "雾隐村", "云隐村", "岩隐村"], a: 0,
+    e: "来自风之国的<b>砂隐村</b>，后来还当上了风影。" },
+  { t: "tf", q: "日向一族的血继限界是写轮眼。", a: false,
+    e: "<b>错</b>。日向一族是<b>白眼</b>，写轮眼属于宇智波一族。" },
+  { t: "tf", q: "鸣人长大后，娶了日向雏田。", a: true,
+    e: "<b>对</b>。一直默默喜欢鸣人的雏田，最后成了他的妻子。" },
+  { t: "tf", q: "鸣人姓“漩涡”，是跟着父亲姓的。", a: false,
+    e: "<b>错</b>。“漩涡”是母亲漩涡玖辛奈的姓，父亲姓<b>波风</b>。" },
+
+  // 中忍考试 16–35
+  { t: "mc", q: "鸣人的父亲是谁？", o: ["波风水门", "自来也", "猿飞日斩", "千手柱间"], a: 0,
+    e: "是第四代火影<b>波风水门</b>，人称“木叶的黄色闪光”。" },
+  { t: "mc", q: "故事一开头，骗鸣人去偷封印之书的是谁？", o: ["水木", "伊鲁卡", "药师兜", "大蛇丸"], a: 0,
+    e: "是忍者学校的老师<b>水木</b>，伊鲁卡老师赶来救下了鸣人。" },
+  { t: "tf", q: "伊鲁卡老师把自己的护额给了鸣人，鸣人这才从忍者学校毕业。", a: true,
+    e: "<b>对</b>。那块护额，是鸣人得到的第一份认可。" },
+  { t: "mc", q: "第七班在波之国的任务中，遇到的雾隐叛忍是谁？", o: ["桃地再不斩", "干柿鬼鲛", "角都", "蝎"], a: 0,
+    e: "是“雾隐的鬼人”<b>桃地再不斩</b>，身边还跟着少年白。" },
+  { t: "mc", q: "中忍考试的第二场，是在哪里进行的？", o: ["死亡森林", "终结之谷", "妙木山", "雨隐村"], a: 0,
+    e: "在<b>死亡森林</b>，佐助在这里被大蛇丸盯上了。" },
+  { t: "mc", q: "给佐助下咒印的是谁？", o: ["大蛇丸", "宇智波鼬", "药师兜", "君麻吕"], a: 0,
+    e: "是<b>大蛇丸</b>，他看中了佐助的写轮眼。" },
+  { t: "mc", q: "第三代火影是谁？", o: ["猿飞日斩", "千手扉间", "波风水门", "志村团藏"], a: 0,
+    e: "是<b>猿飞日斩</b>，被称为“忍术教授”。" },
+  { t: "tf", q: "三代目火影用尸鬼封尽，把大蛇丸整个人都封印了。", a: false,
+    e: "<b>错</b>。他只封住了大蛇丸的<b>双臂</b>，让他再也结不了印。" },
+  { t: "mc", q: "洛克李的老师是谁？", o: ["迈特凯", "旗木卡卡西", "猿飞阿斯玛", "伊鲁卡"], a: 0,
+    e: "是穿紧身衣、满口“青春”的<b>迈特凯</b>。" },
+  { t: "mc", q: "奈良鹿丸家族的秘术是什么？", o: ["影子模仿术", "心转身之术", "倍化之术", "八卦掌"], a: 0,
+    e: "是<b>影子模仿术</b>。心转身是山中家的，倍化术是秋道家的。" },
+  { t: "mc", q: "卡卡西在各国忍者中的外号是什么？", o: ["拷贝忍者", "木叶白牙", "木叶的黄色闪光", "碧蓝猛兽"], a: 0,
+    e: "人称<b>拷贝忍者</b>，靠写轮眼复制了上千种忍术。" },
+  { t: "mc", q: "卡卡西左眼的写轮眼，原本是谁的？", o: ["宇智波带土", "宇智波鼬", "宇智波止水", "宇智波佐助"], a: 0,
+    e: "是他的队友<b>宇智波带土</b>送给他的。" },
+  { t: "mc", q: "我爱罗体内封印的是哪只尾兽？", o: ["一尾守鹤", "九尾", "八尾", "二尾"], a: 0,
+    e: "是<b>一尾守鹤</b>。" },
+  { t: "mc", q: "“晓”的成员干柿鬼鲛背着的大刀叫什么？", o: ["鲛肌", "斩首大刀", "草薙剑", "雷刀·牙"], a: 0,
+    e: "叫<b>鲛肌</b>，能削去对手的查克拉。斩首大刀是再不斩的。" },
+  { t: "mc", q: "迪达拉靠什么战斗？", o: ["会爆炸的黏土", "傀儡", "纸", "毒针"], a: 0,
+    e: "靠<b>起爆黏土</b>，他的口头禅是“艺术就是爆炸”。" },
+  { t: "mc", q: "打败傀儡师蝎的是谁？", o: ["春野樱和千代婆婆", "卡卡西和凯", "鸣人和佐助", "我爱罗和勘九郎"], a: 0,
+    e: "是<b>春野樱和千代婆婆</b>。千代是蝎的亲奶奶。" },
+  { t: "mc", q: "杀死鹿丸老师猿飞阿斯玛的“晓”成员是谁？", o: ["飞段", "角都", "迪达拉", "鬼鲛"], a: 0,
+    e: "是不死之身的<b>飞段</b>，后来被鹿丸亲手埋进了地底。" },
+  { t: "mc", q: "自来也最后死在谁的手里？", o: ["佩恩", "大蛇丸", "宇智波鼬", "宇智波斑"], a: 0,
+    e: "死在<b>佩恩</b>手里，而佩恩背后的长门，正是他从前的徒弟。" },
+  { t: "mc", q: "鸣人修炼仙术，是在哪里？", o: ["妙木山", "湿骨林", "龙地洞", "死亡森林"], a: 0,
+    e: "在蛤蟆们住的<b>妙木山</b>。湿骨林是蛞蝓的，龙地洞是蛇的。" },
+  { t: "tf", q: "宇智波鼬杀害全族，是奉了木叶高层的密令。", a: true,
+    e: "<b>对</b>。为了阻止宇智波一族政变，鼬背负了全部罪名，只留下了弟弟佐助。" },
+
+  // 上忍之路 36–50
+  { t: "mc", q: "鸣人自创、带着风遁属性的大招叫什么？", o: ["风遁·螺旋手里剑", "风遁·大突破", "风遁·真空玉", "风遁·烈风掌"], a: 0,
+    e: "是<b>风遁·螺旋手里剑</b>，把风属性加进了螺旋丸。" },
+  { t: "mc", q: "操纵“佩恩六道”的真正本体是谁？", o: ["长门", "弥彦", "小南", "宇智波带土"], a: 0,
+    e: "是<b>长门</b>。佩恩的天道用的是好友弥彦的身体。" },
+  { t: "mc", q: "“晓”里唯一的女成员小南，用什么战斗？", o: ["纸", "水", "冰", "花瓣"], a: 0,
+    e: "用<b>纸</b>，能化成纸片、纸蝶、纸做的长枪。" },
+  { t: "mc", q: "螺旋丸最早是谁开发出来的？", o: ["波风水门", "自来也", "纲手", "旗木卡卡西"], a: 0,
+    e: "是鸣人的父亲<b>波风水门</b>，后来由自来也传给了鸣人。" },
+  { t: "mc", q: "禁术“秽土转生”是谁开发的？", o: ["千手扉间", "大蛇丸", "药师兜", "宇智波斑"], a: 0,
+    e: "是第二代火影<b>千手扉间</b>，大蛇丸和兜都是后来学去用的。" },
+  { t: "mc", q: "被称为“木叶白牙”的忍者是谁？", o: ["旗木朔茂", "旗木卡卡西", "波风水门", "志村团藏"], a: 0,
+    e: "是卡卡西的父亲<b>旗木朔茂</b>。" },
+  { t: "mc", q: "九尾的名字叫什么？", o: ["九喇嘛", "守鹤", "牛鬼", "重明"], a: 0,
+    e: "叫<b>九喇嘛</b>。守鹤是一尾，牛鬼是八尾，重明是七尾。" },
+  { t: "mc", q: "终结之谷两边的巨大石像，雕的是谁？", o: ["千手柱间和宇智波斑", "鸣人和佐助", "自来也和大蛇丸", "水门和带土"], a: 0,
+    e: "是初代火影<b>千手柱间和宇智波斑</b>，他们曾在这里决战。" },
+  { t: "mc", q: "第六代火影是谁？", o: ["旗木卡卡西", "漩涡鸣人", "纲手", "奈良鹿丸"], a: 0,
+    e: "是<b>旗木卡卡西</b>，鸣人是第七代。" },
+  { t: "mc", q: "雏田所在的第八班，带队上忍是谁？", o: ["夕日红", "迈特凯", "旗木卡卡西", "猿飞阿斯玛"], a: 0,
+    e: "是幻术高手<b>夕日红</b>。" },
+  { t: "mc", q: "戴着漩涡面具、自称“阿飞”的人，真实身份是谁？", o: ["宇智波带土", "宇智波斑", "宇智波鼬", "药师兜"], a: 0,
+    e: "是<b>宇智波带土</b>，卡卡西当年以为已经死去的队友。" },
+  { t: "tf", q: "迈特凯打开八门遁甲的第八门“死门”，对战的是宇智波带土。", a: false,
+    e: "<b>错</b>。凯打开死门对战的是<b>宇智波斑</b>，那一战几乎打败了斑。" },
+  { t: "mc", q: "鸣人是六道仙人哪一个儿子的转世？", o: ["大筒木阿修罗", "大筒木因陀罗", "大筒木羽村", "大筒木一式"], a: 0,
+    e: "是小儿子<b>阿修罗</b>的转世，佐助则是哥哥因陀罗的转世。" },
+  { t: "mc", q: "第四次忍界大战最后被封印的“查克拉始祖”是谁？", o: ["大筒木辉夜", "宇智波斑", "十尾", "黑绝"], a: 0,
+    e: "是<b>大筒木辉夜</b>，六道仙人的母亲，由鸣人和佐助联手封印。" },
+  { t: "tf", q: "日向宁次在第四次忍界大战中，为保护鸣人和雏田而牺牲。", a: true,
+    e: "<b>对</b>。宁次用身体挡下了攻击，最后倒在鸣人怀里。" }
+];
+
+const STAGES = [
+  { name: "下忍任务", from: 0, to: 15, note: "第七班与主角们" },
+  { name: "中忍考试", from: 15, to: 35, note: "三忍、晓与各村忍者" },
+  { name: "上忍之路", from: 35, to: 50, note: "身世之谜与忍界大战" }
+];
+const RANKS = [
+  { min: 50, name: "火影", note: "五十题全对。全村的人都认可你了。" },
+  { min: 45, name: "暗部", note: "几乎无懈可击，可以执行最机密的任务。" },
+  { min: 38, name: "上忍", note: "能带一个小队出任务了，只差几处细节。" },
+  { min: 28, name: "中忍", note: "通过了中忍考试，忍界大战那段再补一补。" },
+  { min: 18, name: "下忍", note: "护额到手了，晓和身世之谜还要多看几集。" },
+  { min: 0,  name: "忍者学校学生", note: "先跟伊鲁卡老师回去复习，下次一定毕业。" }
+];
+
+const DIGITS = "一二三四五六七八九";
+function cn(n) { if (n < 10) return DIGITS[n - 1]; const t = Math.floor(n / 10), u = n % 10; return (t === 1 ? "" : DIGITS[t - 1]) + "十" + (u ? DIGITS[u - 1] : ""); }
+const stageOf = i => STAGES.find(s => i >= s.from && i < s.to);
+const SHURIKEN = `<svg class="shuriken" aria-hidden="true"><use href="#shuriken"/></svg>`;
+const HEADBAND = `<svg class="headband" viewBox="0 0 300 92" role="img" aria-label="护额">
+  <path d="M0 30 Q150 14 300 30 L300 66 Q150 50 0 66 Z" style="fill:var(--ink)"/>
+  <path d="M0 66 Q-6 80 8 90 M0 66 Q10 82 22 88" style="stroke:var(--ink)" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <rect x="78" y="12" width="144" height="66" rx="8" style="fill:var(--steel);stroke:var(--ink)"  stroke-width="3"/>
+  <rect x="86" y="20" width="128" height="50" rx="5" fill="none" style="stroke:var(--paper-2)" stroke-opacity=".45" stroke-width="1.5"/>
+  ${[[90,24],[210,24],[90,66],[210,66]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="3.6" style="fill:var(--ink)" fill-opacity=".55"/>`).join("")}
+  <text x="150" y="58" text-anchor="middle" style="font-family:var(--font-display);fill:var(--ink)" font-size="40" >忍</text>
+</svg>`;
+
+const stage = document.getElementById("stage");
+let state = { screen: "start", i: 0, answers: [], order: [] };
+
+function shuffle(arr) { const a = arr.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function begin() {
+  state = { screen: "quiz", i: 0, answers: [], order: Q.map(q => q.t === "mc" ? shuffle([0, 1, 2, 3]) : null) };
+  render(); stage.scrollIntoView({ block: "start", behavior: "smooth" });
+}
+const score = (from = 0, to = Q.length) => state.answers.slice(from, to).filter(x => x && x.ok).length;
+function render() { if (state.screen === "start") return renderStart(); if (state.screen === "quiz") return renderQuiz(); renderResult(); }
+
+function renderStart() {
+  stage.innerHTML = `
+    <div class="masthead">
+      ${HEADBAND}
+      <h1>火影<span>忍者</span></h1>
+      <p class="sub">忍者考试 · 五十题</p>
+    </div>
+    <div class="dedication">
+      <span class="seal" aria-hidden="true">忍</span>
+      <p>本次考生：<strong>Alfred</strong>。<br>从忍者学校一路考到火影，五十道题，看你能拿到哪一级。</p>
+    </div>
+    <div class="stages">
+      ${STAGES.map(s => `<div class="stage"><b>${s.name}</b><span>${s.note}</span><em>${s.from + 1}–${s.to}</em></div>`).join("")}
+    </div>
+    <div class="rules">
+      <span><b>五十题</b>，越往后越难，选择题和判断题混在一起</span>
+      <span>每题只能作答一次，答完马上公布合格与否</span>
+      <span>全部答完，按得分授予你忍者等级</span>
+    </div>
+    <div class="actions"><button class="btn go" id="go">${SHURIKEN}开始考试</button></div>`;
+  document.getElementById("go").onclick = begin;
+}
+
+function renderQuiz() {
+  const i = state.i, q = Q[i], ans = state.answers[i], st = stageOf(i);
+  const dots = Q.map((_, k) => {
+    const a = state.answers[k], gap = STAGES.some(s => s.from === k && k > 0) ? " gap" : "";
+    return `<span class="dot${gap} ${a ? (a.ok ? "ok" : "no") : ""} ${k === i ? "now" : ""}"></span>`;
+  }).join("");
+  let opts;
+  if (q.t === "mc") {
+    opts = `<div class="opts">` + state.order[i].map((oi, pos) => {
+      const cls = ans ? (oi === q.a ? "right" : oi === ans.pick ? "wrong" : "faded") : "";
+      return `<button class="opt ${cls}" data-v="${oi}" ${ans ? "disabled" : ""}><span class="k">${"壱弐参肆"[pos]}</span><span>${q.o[oi]}</span></button>`;
+    }).join("") + `</div>`;
+  } else {
+    opts = `<div class="opts tf">` + [true, false].map(v => {
+      const cls = ans ? (v === q.a ? "right" : v === ans.pick ? "wrong" : "faded") : "";
+      return `<button class="opt ${cls}" data-v="${v}" ${ans ? "disabled" : ""}><span class="k"></span><span>${v ? "对" : "错"}</span></button>`;
+    }).join("") + `</div>`;
+  }
+  const last = i === Q.length - 1;
+  const nextLabel = last ? "领取忍者等级" : (stageOf(i + 1) !== st ? `进入${stageOf(i + 1).name}` : "下一题");
+  const verdict = ans ? `
+    <div class="verdict">
+      <span class="seal ${ans.ok ? "ok" : ""}">${ans.ok ? "合格" : "不合格"}</span>
+      <p>${q.e}</p>
+    </div>
+    <div class="actions"><button class="btn" id="next">${SHURIKEN}${nextLabel}</button></div>` : "";
+
+  stage.innerHTML = `
+    <div class="topline">
+      <div class="chapter">第${cn(i + 1)}题<small>${st.name} · ${i + 1} / ${Q.length}</small></div>
+      <div class="score-now">已答对 ${score()} 题</div>
+    </div>
+    <div class="progress" aria-label="答题进度">${dots}</div>
+    <p class="q"><span class="tag ${q.t === "tf" ? "tf" : ""}">${q.t === "mc" ? "选择" : "判断"}</span>${q.q}</p>
+    ${opts}
+    ${verdict}`;
+
+  stage.querySelectorAll(".opt:not(:disabled)").forEach(b => b.onclick = () => {
+    const pick = q.t === "mc" ? Number(b.dataset.v) : b.dataset.v === "true";
+    state.answers[i] = { pick, ok: pick === q.a };
+    render();
+    const nx = document.getElementById("next"); if (nx) nx.focus({ preventScroll: true });
+  });
+  const nx = document.getElementById("next");
+  if (nx) nx.onclick = () => { if (last) state.screen = "result"; else state.i++; render(); stage.scrollIntoView({ block: "start", behavior: "smooth" }); };
+}
+
+function renderResult() {
+  const s = score(), r = RANKS.find(x => s >= x.min);
+  const wrong = Q.map((q, k) => ({ q, k, a: state.answers[k] })).filter(x => x.a && !x.a.ok);
+  stage.innerHTML = `
+    <div class="topline"><div class="chapter">考试结束<small>Alfred 的成绩单</small></div></div>
+    <div class="result-head">
+      <div class="big">${s}<small> / ${Q.length}</small></div>
+      <div class="rank"><div class="label">授予等级</div><div class="name">${r.name}</div><p>${r.note}</p></div>
+    </div>
+    <div class="split">${STAGES.map(st => `<div>${st.name}<b>${score(st.from, st.to)} / ${st.to - st.from}</b></div>`).join("")}</div>
+    ${wrong.length ? `<div class="review"><h2>错题回顾</h2>${wrong.map(({ q, k }) => `
+      <div class="review-item">
+        <div class="rq">第${cn(k + 1)}题　${q.q}</div>
+        <div class="ra">正确答案：<b>${q.t === "mc" ? q.o[q.a] : (q.a ? "对" : "错")}</b></div>
+      </div>`).join("")}</div>` : ""}
+    <div class="actions">
+      <button class="btn" id="again">${SHURIKEN}再考一次</button>
+      <button class="btn ghost" id="home">回到卷首</button>
+    </div>`;
+  document.getElementById("again").onclick = begin;
+  document.getElementById("home").onclick = () => { state = { screen: "start", i: 0, answers: [], order: [] }; render(); };
+}
+
+/* 黄昏忍者村：天空、屋顶剪影、飘落的树叶 */
+const cv = document.getElementById("village"), ctx = cv.getContext("2d");
+const token = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W = 0, H = 0, sceneCanvas = null, leaves = [];
+function rnd(seed) { return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+function buildScene() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  sceneCanvas = document.createElement("canvas"); sceneCanvas.width = W * dpr; sceneCanvas.height = H * dpr;
+  const s = sceneCanvas.getContext("2d"); s.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const sky = s.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, token("--sky-a")); sky.addColorStop(.75, token("--sky-b"));
+  s.fillStyle = sky; s.fillRect(0, 0, W, H);
+  // 夕阳 / 月亮
+  s.globalAlpha = .55; s.fillStyle = token("--orange");
+  s.beginPath(); s.arc(W * .8, H * .55, Math.min(W, H) * .12, 0, Math.PI * 2); s.fill(); s.globalAlpha = 1;
+  // 屋顶剪影
+  const ink = token("--ink"), r = rnd(23);
+  [[.74, .1], [.82, .18]].forEach(([base, alpha]) => {
+    s.globalAlpha = alpha; s.fillStyle = ink; s.beginPath(); s.moveTo(0, H);
+    let x = -10;
+    while (x < W + 20) {
+      const w = 40 + r() * 70, h = 30 + r() * 70, y = H * base - h;
+      s.lineTo(x, H * base); s.lineTo(x, y + 14); s.lineTo(x + w * .5, y); s.lineTo(x + w, y + 14); s.lineTo(x + w, H * base);
+      if (r() > .7) { s.lineTo(x + w + 6, H * base); s.lineTo(x + w + 6, y - 30); s.lineTo(x + w + 14, y - 30); s.lineTo(x + w + 14, H * base); x += 16; }
+      x += w + 4;
+    }
+    s.lineTo(W, H); s.closePath(); s.fill();
+  });
+  s.globalAlpha = .28; s.fillStyle = ink; s.fillRect(0, H * .82, W, H * .18); s.globalAlpha = 1;
+  const lr = rnd(7);
+  leaves = Array.from({ length: Math.round(Math.min(26, W / 30)) }, () => ({ x: lr() * W, y: lr() * H, v: .3 + lr() * .6, sway: lr() * 6.28, size: 6 + lr() * 6, rot: lr() * 6.28 }));
+}
+function drawLeaf(l, color) {
+  ctx.save(); ctx.translate(l.x, l.y); ctx.rotate(l.rot);
+  ctx.fillStyle = color; ctx.beginPath();
+  ctx.moveTo(0, -l.size); ctx.quadraticCurveTo(l.size * .7, 0, 0, l.size); ctx.quadraticCurveTo(-l.size * .7, 0, 0, -l.size); ctx.fill();
+  ctx.restore();
+}
+function frame() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.drawImage(sceneCanvas, 0, 0, W, H);
+  const leaf = token("--leaf"); ctx.globalAlpha = .5;
+  leaves.forEach(l => {
+    if (!reduce) { l.y += l.v; l.sway += .015; l.x += Math.sin(l.sway) * .6; l.rot += .01; if (l.y > H + 20) { l.y = -20; l.x = Math.random() * W; } }
+    drawLeaf(l, leaf);
+  });
+  ctx.globalAlpha = 1;
+  if (!reduce) requestAnimationFrame(frame);
+}
+buildScene(); frame();
+addEventListener("resize", () => { buildScene(); if (reduce) frame(); });
+const rebuild = () => { buildScene(); if (reduce) frame(); };
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", rebuild);
+new MutationObserver(rebuild).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+render();
+</script>
+</body>
+</html>
